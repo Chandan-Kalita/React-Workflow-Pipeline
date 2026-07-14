@@ -1,7 +1,7 @@
 // textNode.js
 
 import {useRef, useMemo, useEffect} from 'react';
-import {Position, useUpdateNodeInternals, upda} from 'reactflow';
+import {Position, useUpdateNodeInternals} from 'reactflow';
 import {BaseNode} from './baseNode';
 import {useStore} from '../store'
 
