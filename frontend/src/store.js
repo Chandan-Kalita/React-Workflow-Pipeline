@@ -52,4 +52,13 @@ export const useStore = create(devtools((set, get) => ({
       }),
     });
   },
+  removeStaleEdges: (nodeId, validHandleIds) => {
+    set({
+      edges: get().edges.filter((edge) => {
+        if (edge.source === nodeId && !validHandleIds.includes(edge.sourceHandle)) return false;
+        if (edge.target === nodeId && !validHandleIds.includes(edge.targetHandle)) return false;
+        return true;
+      }),
+    });
+  },
 })));

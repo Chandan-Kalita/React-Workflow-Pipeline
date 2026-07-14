@@ -1,7 +1,7 @@
 // textNode.js
 
 import {useRef, useMemo, useEffect} from 'react';
-import {Position} from 'reactflow';
+import {Position, useUpdateNodeInternals, upda} from 'reactflow';
 import {BaseNode} from './baseNode';
 import {useStore} from '../store'
 
@@ -14,7 +14,10 @@ const extractVariables = (text) => {
 
 export const TextNode = ({id, data}) => {
   const updateNodeField = useStore((state) => state.updateNodeField);
+  const removeStaleEdges = useStore((state) => state.removeStaleEdges);
   const textareaRef = useRef(null)
+  const updateNodeInternals = useUpdateNodeInternals();
+
 
   useEffect(() => {
     if (data.text === undefined) {
@@ -39,6 +42,13 @@ export const TextNode = ({id, data}) => {
 
   };
   useEffect(() => {
+    updateNodeInternals(id)
+    const validHandleIds = [`${id}-output`, ...variables.map(v => `${id}-${v}`)];
+    removeStaleEdges(id, validHandleIds);
+
+  }, [variables])
+
+  useEffect(() => {
     adjustTextareaHeight()
   }, [])
 
@@ -53,7 +63,7 @@ export const TextNode = ({id, data}) => {
       <div>
         <label>
           Text:
-          <textarea ref={textareaRef}            value={data?.text ?? '{{input}}'} onChange={handleTextChange} />
+          <textarea ref={textareaRef} value={data?.text ?? '{{input}}'} onChange={handleTextChange} />
         </label>
       </div>
     </BaseNode>
