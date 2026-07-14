@@ -1,19 +1,31 @@
 // inputNode.js
 
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
+
 
 export const InputNode = ({id, data}) => {
-  const [currName, setCurrName] = useState(data?.inputName || id.replace('customInput-', 'input_'));
-  const [inputType, setInputType] = useState(data.inputType || 'Text');
+
+  const updateNodeField = useStore((state) => state.updateNodeField);
+
+  useEffect(() => {
+    if (data.name === undefined) {
+      updateNodeField(id, "name", id.replace('customInput-', 'input_'))
+    }
+    if (data.inputType === undefined) {
+      updateNodeField(id, "inputType", 'Text')
+    }
+  }, [])
+
 
   const handleNameChange = (e) => {
-    setCurrName(e.target.value);
+    updateNodeField(id, "name", e.target.value)
   };
 
   const handleTypeChange = (e) => {
-    setInputType(e.target.value);
+    updateNodeField(id, "inputType", e.target.value)
   };
 
   return (
@@ -23,13 +35,13 @@ export const InputNode = ({id, data}) => {
           Name:
           <input
             type="text"
-            value={currName}
+            value={data.name ?? id.replace('customInput-', 'input_')}
             onChange={handleNameChange}
           />
         </label>
         <label>
           Type:
-          <select value={inputType} onChange={handleTypeChange}>
+          <select value={data.inputType ?? 'Text'} onChange={handleTypeChange}>
             <option value="Text">Text</option>
             <option value="File">File</option>
           </select>

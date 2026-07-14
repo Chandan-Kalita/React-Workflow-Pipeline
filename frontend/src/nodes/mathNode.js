@@ -1,14 +1,22 @@
 // mathNode.js
 
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
 
 export const MathNode = ({id, data}) => {
-  const [operator, setOperator] = useState(data?.operator || '+');
+  const updateNodeField = useStore((state) => state.updateNodeField);
+
+  useEffect(() => {
+    if (data.operator === undefined) {
+      updateNodeField(id, "operator", '+')
+    }
+  }, [])
+
 
   const handleOperatorChange = (e) => {
-    setOperator(e.target.value);
+    updateNodeField(id, "operator", e.target.value);
   };
 
   return (
@@ -20,7 +28,7 @@ export const MathNode = ({id, data}) => {
       <div>
         <label>
           Operator:
-          <select value={operator} onChange={handleOperatorChange}>
+           <select value={data.operator ?? '+'} onChange={handleOperatorChange}>
             <option value="+">+</option>
             <option value="-">−</option>
             <option value="*">×</option>

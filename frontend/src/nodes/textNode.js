@@ -1,8 +1,9 @@
 // textNode.js
 
-import {useRef, useState, useMemo, useEffect} from 'react';
+import {useRef, useMemo, useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
 
 const extractVariables = (text) => {
   return [...new Set(
@@ -12,9 +13,16 @@ const extractVariables = (text) => {
 }
 
 export const TextNode = ({id, data}) => {
-  const [currText, setCurrText] = useState(data?.text || '{{input}}');
+  const updateNodeField = useStore((state) => state.updateNodeField);
   const textareaRef = useRef(null)
-  const variables = useMemo(() => extractVariables(currText), [currText])
+
+  useEffect(() => {
+    if (data.text === undefined) {
+      updateNodeField(id, "text", '{{input}}')
+    }
+  }, [])
+
+  const variables = useMemo(() => extractVariables(data?.text ?? '{{input}}'), [data?.text])
 
   const adjustTextareaHeight = () => {
     if (textareaRef.current) {
@@ -25,7 +33,7 @@ export const TextNode = ({id, data}) => {
 
   const handleTextChange = (e) => {
 
-    setCurrText(e.target.value);
+    updateNodeField(id, "text", e.target.value);
 
     adjustTextareaHeight();
 
@@ -45,7 +53,7 @@ export const TextNode = ({id, data}) => {
       <div>
         <label>
           Text:
-          <textarea ref={textareaRef} value={currText} onChange={handleTextChange} />
+          <textarea ref={textareaRef}            value={data?.text ?? '{{input}}'} onChange={handleTextChange} />
         </label>
       </div>
     </BaseNode>

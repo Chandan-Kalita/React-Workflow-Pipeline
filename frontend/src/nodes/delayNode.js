@@ -1,14 +1,22 @@
 // delayNode.js
 
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
 
 export const DelayNode = ({id, data}) => {
-  const [delayMs, setDelayMs] = useState(data?.delayMs || 0);
+  const updateNodeField = useStore((state) => state.updateNodeField);
+
+  useEffect(() => {
+    if (data.delayMs === undefined) {
+      updateNodeField(id, "delayMs", 0)
+    }
+  }, [])
+
 
   const handleDelayChange = (e) => {
-    setDelayMs(e.target.value);
+    updateNodeField(id, "delayMs", e.target.value);
   };
 
   return (
@@ -19,7 +27,7 @@ export const DelayNode = ({id, data}) => {
       <div>
         <label>
           Delay (ms):
-          <input type="number" value={delayMs} onChange={handleDelayChange} />
+           <input type="number" value={data.delayMs ?? 0} onChange={handleDelayChange} />
         </label>
       </div>
     </BaseNode>

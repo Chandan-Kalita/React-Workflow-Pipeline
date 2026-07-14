@@ -1,19 +1,29 @@
 // apiRequestNode.js
 
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
 
 export const ApiRequestNode = ({id, data}) => {
-  const [url, setUrl] = useState(data?.url || '');
-  const [method, setMethod] = useState(data?.method || 'GET');
+  const updateNodeField = useStore((state) => state.updateNodeField);
+
+  useEffect(() => {
+    if (data.url === undefined) {
+      updateNodeField(id, "url", '')
+    }
+    if (data.method === undefined) {
+      updateNodeField(id, "method", 'GET')
+    }
+  }, [])
+
 
   const handleUrlChange = (e) => {
-    setUrl(e.target.value);
+    updateNodeField(id, "url", e.target.value);
   };
 
   const handleMethodChange = (e) => {
-    setMethod(e.target.value);
+    updateNodeField(id, "method", e.target.value);
   };
 
   return (
@@ -24,11 +34,11 @@ export const ApiRequestNode = ({id, data}) => {
       <div>
         <label>
           URL:
-          <input type="text" value={url} onChange={handleUrlChange} />
+           <input type="text" value={data.url ?? ''} onChange={handleUrlChange} />
         </label>
         <label>
           Method:
-          <select value={method} onChange={handleMethodChange}>
+           <select value={data.method ?? 'GET'} onChange={handleMethodChange}>
             <option value="GET">GET</option>
             <option value="POST">POST</option>
             <option value="PUT">PUT</option>

@@ -1,13 +1,21 @@
 // noteNode.js
 
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
 
 export const NoteNode = ({id, data}) => {
-  const [note, setNote] = useState(data?.note || '');
+  const updateNodeField = useStore((state) => state.updateNodeField);
+
+  useEffect(() => {
+    if (data.note === undefined) {
+      updateNodeField(id, "note", '')
+    }
+  }, [])
+
 
   const handleNoteChange = (e) => {
-    setNote(e.target.value);
+    updateNodeField(id, "note", e.target.value);
   };
 
   return (
@@ -15,7 +23,7 @@ export const NoteNode = ({id, data}) => {
       <div>
         <label>
           Note:
-          <textarea value={note} onChange={handleNoteChange} />
+           <textarea value={data.note ?? ''} onChange={handleNoteChange} />
         </label>
       </div>
     </BaseNode>

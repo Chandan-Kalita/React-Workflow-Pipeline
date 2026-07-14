@@ -1,19 +1,29 @@
 // outputNode.js
 
-import {useState} from 'react';
+import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {useStore} from '../store'
 
 export const OutputNode = ({id, data}) => {
-  const [currName, setCurrName] = useState(data?.outputName || id.replace('customOutput-', 'output_'));
-  const [outputType, setOutputType] = useState(data.outputType || 'Text');
+  const updateNodeField = useStore((state) => state.updateNodeField);
+
+  useEffect(() => {
+    if (data.name === undefined) {
+      updateNodeField(id, "name", id.replace('customOutput-', 'output_'))
+    }
+    if (data.outputType === undefined) {
+      updateNodeField(id, "outputType", 'Text')
+    }
+  }, [])
+
 
   const handleNameChange = (e) => {
-    setCurrName(e.target.value);
+    updateNodeField(id, "name", e.target.value)
   };
 
   const handleTypeChange = (e) => {
-    setOutputType(e.target.value);
+    updateNodeField(id, "outputType", e.target.value)
   };
 
   return (
@@ -23,13 +33,13 @@ export const OutputNode = ({id, data}) => {
           Name:
           <input
             type="text"
-            value={currName}
+            value={data.name ?? id.replace('customOutput-', 'output_')}
             onChange={handleNameChange}
           />
         </label>
         <label>
           Type:
-          <select value={outputType} onChange={handleTypeChange}>
+           <select value={data.outputType ?? 'Text'} onChange={handleTypeChange}>
             <option value="Text">Text</option>
             <option value="File">Image</option>
           </select>
