@@ -3,7 +3,8 @@
 // --------------------------------------------------
 
 import { useState, useRef, useCallback } from 'react';
-import ReactFlow, { Controls, Background, MiniMap } from 'reactflow';
+import ReactFlow, { Controls, Background, BackgroundVariant, MiniMap } from 'reactflow';
+import { getNodeConfig } from './nodes/nodeConfig';
 import { useStore } from './store';
 import { shallow } from 'zustand/shallow';
 import { InputNode } from './nodes/inputNode';
@@ -20,6 +21,7 @@ import 'reactflow/dist/style.css';
 
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
+const edgeOptions = { style: { stroke: '#6366F1' } };
 const nodeTypes = {
   customInput: InputNode,
   llm: LLMNode,
@@ -99,8 +101,7 @@ export const PipelineUI = () => {
     }, []);
 
     return (
-        <>
-        <div ref={reactFlowWrapper} style={{width: '100wv', height: '70vh'}}>
+        <div ref={reactFlowWrapper} className="h-full w-full bg-canvas">
             <ReactFlow
                 nodes={nodes}
                 edges={edges}
@@ -114,12 +115,20 @@ export const PipelineUI = () => {
                 proOptions={proOptions}
                 snapGrid={[gridSize, gridSize]}
                 connectionLineType='smoothstep'
+                defaultEdgeOptions={edgeOptions}
+                connectionLineStyle={{stroke: '#6366F1', strokeWidth: 2}}
+                fitView
             >
-                <Background color="#aaa" gap={gridSize} />
-                <Controls />
-                <MiniMap />
+                <Background variant={BackgroundVariant.Dots} color="#2A3550" gap={gridSize} size={1} />
+                <Controls className="overflow-hidden rounded-lg border border-line shadow-node" showInteractive={false} />
+                <MiniMap
+                    className="!bg-surface"
+                    maskColor="rgba(11, 17, 32, 0.75)"
+                    nodeColor={(node) => getNodeConfig(node.type).accent}
+                    nodeStrokeWidth={3}
+                    pannable
+                />
             </ReactFlow>
         </div>
-        </>
     )
 }

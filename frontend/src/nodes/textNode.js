@@ -3,6 +3,7 @@
 import {useRef, useMemo, useEffect} from 'react';
 import {Position, useUpdateNodeInternals} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {TextAreaField} from '../components/fields';
 import {useStore} from '../store'
 
 const extractVariables = (text) => {
@@ -54,18 +55,33 @@ export const TextNode = ({id, data}) => {
 
   return (
     <BaseNode
-      title={"Text"} style={{height: `fit-content`}}
+      type="text"
       handles={[
         {type: "source", position: Position.Right, id: `${id}-output`},
         ...variables.map((variable, i) => {return {type: "target", position: Position.Left, id: `${id}-${variable}`, style: {top: `${(100 * (i + 1)) / (variables.length + 1)}%`}}})
       ]}
     >
-      <div>
-        <label>
-          Text:
-          <textarea ref={textareaRef} value={data?.text ?? '{{input}}'} onChange={handleTextChange} />
-        </label>
-      </div>
+      <TextAreaField
+        label="Text"
+        ref={textareaRef}
+        rows={1}
+        className="min-h-[52px] overflow-hidden font-mono text-[11px]"
+        value={data?.text ?? '{{input}}'}
+        onChange={handleTextChange}
+      />
+
+      {variables.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {variables.map((variable) => (
+            <span
+              key={variable}
+              className="rounded border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-indigo-300"
+            >
+              {variable}
+            </span>
+          ))}
+        </div>
+      )}
     </BaseNode>
   );
 }

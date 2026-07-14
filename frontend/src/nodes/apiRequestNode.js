@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {SelectField, TextField} from '../components/fields';
 import {useStore} from '../store'
 
 export const ApiRequestNode = ({id, data}) => {
@@ -27,25 +28,22 @@ export const ApiRequestNode = ({id, data}) => {
   };
 
   return (
-    <BaseNode title={"API Request"} handles={[
+    <BaseNode type="apiRequest" subtitle={data.method ?? 'GET'} handles={[
       {type: "target", position: Position.Left, id: `${id}-trigger`},
       {type: "source", position: Position.Right, id: `${id}-response`},
     ]}>
-      <div>
-        <label>
-          URL:
-           <input type="text" value={data.url ?? ''} onChange={handleUrlChange} />
-        </label>
-        <label>
-          Method:
-           <select value={data.method ?? 'GET'} onChange={handleMethodChange}>
-            <option value="GET">GET</option>
-            <option value="POST">POST</option>
-            <option value="PUT">PUT</option>
-            <option value="DELETE">DELETE</option>
-          </select>
-        </label>
-      </div>
+      <TextField
+        label="URL"
+        placeholder="https://api.example.com"
+        value={data.url ?? ''}
+        onChange={handleUrlChange}
+      />
+      <SelectField
+        label="Method"
+        value={data.method ?? 'GET'}
+        onChange={handleMethodChange}
+        options={['GET', 'POST', 'PUT', 'DELETE']}
+      />
     </BaseNode>
   );
 }

@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {NumberField} from '../components/fields';
 import {useStore} from '../store'
 
 export const DelayNode = ({id, data}) => {
@@ -20,16 +21,16 @@ export const DelayNode = ({id, data}) => {
   };
 
   return (
-    <BaseNode title={"Delay"} handles={[
+    <BaseNode type="delay" handles={[
       {type: "target", position: Position.Left, id: `${id}-input`},
       {type: "source", position: Position.Right, id: `${id}-output`},
     ]}>
-      <div>
-        <label>
-          Delay (ms):
-           <input type="number" value={data.delayMs ?? 0} onChange={handleDelayChange} />
-        </label>
-      </div>
+      <NumberField
+        label="Delay (ms)"
+        min={0}
+        value={data.delayMs ?? 0}
+        onChange={handleDelayChange}
+      />
     </BaseNode>
   );
 }

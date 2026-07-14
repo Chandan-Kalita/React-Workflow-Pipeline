@@ -1,6 +1,10 @@
 // draggableNode.js
 
-export const DraggableNode = ({type, label}) => {
+import {getNodeConfig} from './nodes/nodeConfig';
+
+export const DraggableNode = ({type}) => {
+  const {label, icon: Icon, accent} = getNodeConfig(type);
+
   const onDragStart = (event, nodeType) => {
     const appData = {nodeType}
     event.target.style.cursor = 'grabbing';
@@ -10,24 +14,18 @@ export const DraggableNode = ({type, label}) => {
 
   return (
     <div
-      className={type}
+      className={`${type} flex cursor-grab items-center gap-2.5 rounded-lg border border-line bg-surface px-2.5 py-2 shadow-chip transition-colors hover:border-slate-500 hover:bg-surface-raised active:cursor-grabbing`}
       onDragStart={(event) => onDragStart(event, type)}
       onDragEnd={(event) => (event.target.style.cursor = 'grab')}
-      style={{
-        cursor: 'grab',
-        minWidth: '80px',
-        padding: '5px',
-        height: '60px',
-        display: 'flex',
-        alignItems: 'center',
-        borderRadius: '8px',
-        backgroundColor: '#1C2536',
-        justifyContent: 'center',
-        flexDirection: 'column'
-      }}
       draggable
     >
-      <span style={{color: '#fff'}}>{label}</span>
+      <span
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md"
+        style={{backgroundColor: `${accent}1F`, color: accent}}
+      >
+        <Icon size={15} />
+      </span>
+      <span className="text-xs font-medium text-slate-200">{label}</span>
     </div>
   );
 };

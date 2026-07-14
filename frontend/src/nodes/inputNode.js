@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {SelectField, TextField} from '../components/fields';
 import {useStore} from '../store'
 
 
@@ -29,24 +30,18 @@ export const InputNode = ({id, data}) => {
   };
 
   return (
-    <BaseNode title={"Input"} handles={[{type: "source", position: Position.Right, id: `${id}-value`}]}>
-      <div>
-        <label>
-          Name:
-          <input
-            type="text"
-            value={data.name ?? id.replace('customInput-', 'input_')}
-            onChange={handleNameChange}
-          />
-        </label>
-        <label>
-          Type:
-          <select value={data.inputType ?? 'Text'} onChange={handleTypeChange}>
-            <option value="Text">Text</option>
-            <option value="File">File</option>
-          </select>
-        </label>
-      </div>
+    <BaseNode type="customInput" handles={[{type: "source", position: Position.Right, id: `${id}-value`}]}>
+      <TextField
+        label="Name"
+        value={data.name ?? id.replace('customInput-', 'input_')}
+        onChange={handleNameChange}
+      />
+      <SelectField
+        label="Type"
+        value={data.inputType ?? 'Text'}
+        onChange={handleTypeChange}
+        options={['Text', 'File']}
+      />
     </BaseNode>
   );
 }

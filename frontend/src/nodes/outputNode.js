@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import {Position} from 'reactflow';
 import {BaseNode} from './baseNode';
+import {SelectField, TextField} from '../components/fields';
 import {useStore} from '../store'
 
 export const OutputNode = ({id, data}) => {
@@ -27,24 +28,18 @@ export const OutputNode = ({id, data}) => {
   };
 
   return (
-    <BaseNode title={"Output"} handles={[{type: "target", position: Position.Left, id: `${id}-value`}]}>
-      <div>
-        <label>
-          Name:
-          <input
-            type="text"
-            value={data.name ?? id.replace('customOutput-', 'output_')}
-            onChange={handleNameChange}
-          />
-        </label>
-        <label>
-          Type:
-           <select value={data.outputType ?? 'Text'} onChange={handleTypeChange}>
-            <option value="Text">Text</option>
-            <option value="File">Image</option>
-          </select>
-        </label>
-      </div>
+    <BaseNode type="customOutput" handles={[{type: "target", position: Position.Left, id: `${id}-value`}]}>
+      <TextField
+        label="Name"
+        value={data.name ?? id.replace('customOutput-', 'output_')}
+        onChange={handleNameChange}
+      />
+      <SelectField
+        label="Type"
+        value={data.outputType ?? 'Text'}
+        onChange={handleTypeChange}
+        options={[{value: 'Text', label: 'Text'}, {value: 'File', label: 'Image'}]}
+      />
     </BaseNode>
   );
 }
