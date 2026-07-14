@@ -10,6 +10,11 @@ import { InputNode } from './nodes/inputNode';
 import { LLMNode } from './nodes/llmNode';
 import { OutputNode } from './nodes/outputNode';
 import { TextNode } from './nodes/textNode';
+import { MathNode } from './nodes/mathNode';
+import { NoteNode } from './nodes/noteNode';
+import { FilterNode } from './nodes/filterNode';
+import { DelayNode } from './nodes/delayNode';
+import { ApiRequestNode } from './nodes/apiRequestNode';
 
 import 'reactflow/dist/style.css';
 
@@ -20,6 +25,11 @@ const nodeTypes = {
   llm: LLMNode,
   customOutput: OutputNode,
   text: TextNode,
+  math: MathNode,
+  note: NoteNode,
+  filter: FilterNode,
+  delay: DelayNode,
+  apiRequest: ApiRequestNode,
 };
 
 const selector = (state) => ({
